@@ -1,51 +1,66 @@
 # HMT Restock Radar
 
-A local watch tracker for HMT collectors. Set a scan interval, leave the dashboard open and listen for a stock change. When an alarm sounds, select the watch to check its official HMT listing.
+A collector waiting for a Tareeq Quartz can leave this dashboard running while doing something else. It checks two HMT listing pages, compares the results with saved inventory, and sounds a repeating alarm when a watch appears available.
 
-[Run locally](#run-the-dashboard) · [Try a search](#try-a-search) · [Watch a restock](#see-a-restock) · [Read the scanner](index.html)
+[Take the dashboard tour](#dashboard-tour) · [Run it locally](#run-the-dashboard) · [Inspect the detection rules](#how-a-scan-becomes-an-alert)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/tareeq-restock-mobile.webp">
+  <img src="docs/images/tareeq-restock.webp" width="100%" alt="Illustrated restock scenario using the HMT Tareeq Quartz listing photograph. The watch changes from out of stock to in stock.">
+</picture>
+
+*Simulated restock. Inventory and prices in the tour come from the bundled 29 April 2026 snapshot. [Tareeq Quartz photograph from HMT Watches](https://www.hmtwatches.in/storage/app/public/image/all_images/2409251730240620.jpg).*
+
+## Dashboard tour
+
+Open a step to see what a collector sees. The first two steps use the saved inventory. The last uses a controlled listing response to show the alarm.
+
+<details>
+<summary><strong>Search for Utsav</strong> · eight matching watches</summary>
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/images/dashboard-utsav-mobile.webp">
-  <img src="docs/images/dashboard-utsav.webp" width="100%" alt="HMT Restock Radar before its first scan. Searching Utsav shows photographed watch cards with stock ribbons and prices. The full inventory counters read 46 tracked, 14 in stock, 32 out of stock and zero restocked.">
+  <img src="docs/images/dashboard-utsav.webp" width="100%" alt="The actual dashboard with Utsav in the search box and matching watch cards underneath.">
 </picture>
 
-*Actual dashboard with the search set to Utsav. Prices and availability in this preview come from the bundled 29 April 2026 snapshot.*
-
-## Try a search
-
-On a fresh launch, type **Utsav** into **Search watches**. The bundled inventory has **eight matches**. Select **In Stock** to narrow those to three, or **Out of Stock** to see the other five. The search also accepts an image filename. Clear the search and choose **All Watches** to return to the full list.
-
-| Watch in the bundled snapshot | Listed price | Saved status |
-| --- | ---: | --- |
-| HMT Utsav BLN 01 IPL | ₹2,100 | In stock |
-| HMT Utsav BLS 80 White | ₹2,326 | In stock |
-| HMT Utsav BLS 80 Blue | ₹2,326 | Out of stock |
-
-**Why the counters still say 46.** Search and tabs narrow the cards on screen. The counters describe the entire saved inventory, including watches outside the current view. In this snapshot, 14 in stock plus 32 out of stock accounts for all 46. **Restocked** counts distinct watches that triggered an alarm during this page session. A watch already available when the dashboard opens can appear in stock with the restock count still at zero.
-
-## See a restock
-
-<details>
-<summary><strong>Play the dashboard walkthrough</strong> — Tareeq Quartz returns to stock</summary>
-
-![Recorded dashboard walkthrough showing Tareeq Quartz out of stock, the Back In Stock alarm, and then one restocked watch after dismissal.](docs/images/restock-walkthrough.gif)
-
-This recording uses the running dashboard with a simulated listing response. The saved Tareeq Quartz card starts out of stock. Starting tracking detects the change, opens the alarm and updates the counters. After **Dismiss Alarm**, the card shows its new status. The recording has no audio.
+Type **Utsav** in **Search watches**. Eight cards match. The counters still show **46 tracked**, **14 in stock** and **32 out of stock** because they describe the full saved inventory. **No scan yet** tells you these are the starting values. Searching by image filename also works.
 
 </details>
 
-## What triggers an alert?
+<details>
+<summary><strong>Compare the stock filters</strong> · three available, five unavailable</summary>
 
-Each scan reads the [HMT homepage](https://www.hmtwatches.in/) and [Premium Watches listing](https://www.hmtwatches.in/hmt_premium_watches). The browser matches product cards by **image filename** so that the same watch appearing on both pages counts once. A card containing “out of stock” is marked unavailable. The absence of that text is treated as an in-stock signal.
+Choose **In Stock** with the search still set to Utsav. The three saved matches are **BLN 01 IPL** at ₹2,100 and **BLS 80 White** and **Yellow** at ₹2,326 each.
 
-| Previous inventory | What the scanner sees | Dashboard behavior |
+![In Stock tab selected with three matching photographed Utsav models.](docs/images/filter-available.webp)
+
+Switch to **Out of Stock** to see the other five matches. The first row is shown below. Clear the search and select **All Watches** to restore the full view. Filters only change the displayed cards, so an alert can still arrive for a watch outside the search.
+
+![Out of Stock tab selected with the first row of unavailable Utsav models.](docs/images/filter-unavailable.webp)
+
+</details>
+
+<details>
+<summary><strong>Follow a Tareeq restock</strong> · from the saved card to the alarm</summary>
+
+![Recorded demonstration of a Tareeq Quartz changing from out of stock to in stock, opening the alarm, and appearing in the updated dashboard.](docs/images/restock-walkthrough.gif)
+
+Here the saved Tareeq Quartz is out of stock. **Start Tracking** initiates a scan and the example response lists it as available. The dashboard opens **Back In Stock!** and the **Restocked** counter becomes one. Select the watch image to visit HMT or **Dismiss Alarm** to silence the repeating sound. The recording is silent.
+
+</details>
+
+## How a scan becomes an alert
+
+The [local Python server](hmt_proxy.py) serves the dashboard and retrieves the [HMT homepage](https://www.hmtwatches.in/) and [Premium Watches listing](https://www.hmtwatches.in/hmt_premium_watches). The [browser parser](index.html#L824) reads product cards and uses each image filename as a key, so a watch listed on both pages counts once. A card containing “out of stock” is marked unavailable. Other matching cards are treated as in stock.
+
+| Stored state | Current scan | Result |
 | --- | --- | --- |
-| Out of stock | The same watch appears in stock | Sounds the alarm and highlights the watch. |
-| No entry for this watch | A new watch appears in stock | Adds the watch and sounds the alarm. |
-| In stock | The watch still appears in stock | Updates the inventory quietly. |
-| Any saved status | The watch is missing from this scan | Keeps the previous status. |
+| Out of stock | In stock | Update the watch and sound the alarm. |
+| No entry yet | In stock | Add the watch and sound the alarm. |
+| In stock | In stock again | Update quietly. |
+| Any saved state | Watch absent | Keep the last known state. |
 
-Select the watch image in the alarm to open the official listing. **Dismiss Alarm** silences the repeating sound. Stock can change between scans, so confirm availability on HMT before ordering.
+Inventory persists in this browser’s local storage. **Restocked** counts distinct watches that triggered an alarm since the dashboard loaded. Page layout changes or a new image filename can affect matching. Confirm availability on the official listing before ordering.
 
 ## Run the dashboard
 
@@ -84,16 +99,11 @@ python3 -m venv .venv
 
 To change the interval, stop tracking, choose a new interval and restart. Press `Ctrl+C` in the terminal to shut down the server.
 
-## How the pieces fit together
+<details>
+<summary><strong>Live refresh failed or the inventory looks stale</strong></summary>
 
-| Component | Responsibility |
-| --- | --- |
-| [Local Python server](hmt_proxy.py) | Serves the dashboard on localhost and fetches HMT pages with a `requests.Session`. |
-| [Browser dashboard](index.html) | Parses product cards, compares stock states, sorts and filters watches, and uses the Web Audio API for alarms. |
-| Browser local storage | Persists the inventory between visits. The **Restocked** counter separately tracks distinct watches that triggered an alert since the dashboard loaded. |
+Check that the local server is running and the HMT pages open in your browser. Then use **Refresh** during tracking. The browser tries public proxy services when its local fetch fails. One page returning usable products is enough for a partial scan. If both yield no usable cards, the dashboard retains its saved values. **Last** records the latest attempt, including a failed one.
 
-### Reading a partial or failed scan
-
-A scan can succeed with products from just one page. If the local fetch fails, the browser tries public proxies. If neither listing yields usable cards, the dashboard keeps the saved inventory and reports a failed refresh. If the dashboard says **live refresh failed**, check that the terminal is still running and that the official listing opens. Then use **Refresh** during tracking. **Last** records the most recent attempt, including failed ones. Page layout changes or a new image filename can affect how the scanner recognizes a watch.
+</details>
 
 HMT Restock Radar is an independent collector project. All purchases take place on HMT’s website.
