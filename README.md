@@ -1,92 +1,72 @@
-<p align="center"><img src="docs/images/radar.gif" alt="Animated radar scanning for HMT watch restocks" width="100%"></p>
+# HMT Restock Radar
 
-<h1 align="center">HMT Restock Radar</h1>
-<p align="center"><strong>A little more time admiring watches. A little less time refreshing listings.</strong></p>
-<p align="center">A local dashboard that watches HMT listings and sounds an alert when a watch appears to return to stock.</p>
-<p align="center"><a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#limitations">Limitations</a></p>
+HMT Restock Radar watches two HMT Watches listing pages for changes in availability. A collector can leave the dashboard open, hear a repeating alarm when a watch appears in stock, and click its image to check the official listing.
 
-<p align="center"><img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&amp;logoColor=white" alt="Python 3"> <img src="https://img.shields.io/badge/Frontend-HTML%20%2B%20CSS%20%2B%20JavaScript-E8AA75" alt="HTML CSS and JavaScript"> <img src="https://img.shields.io/badge/Alerts-Browser%20audio-2E9B74" alt="Browser audio alerts"></p>
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/images/restock-signal-compact.svg">
+  <img src="docs/images/restock-signal.svg" width="100%" alt="Example scan. The same watch changes from out of stock to in stock, so the dashboard sounds an alarm.">
+</picture>
 
-> Independent community project. It is not affiliated with HMT, and it cannot reserve or purchase a watch. Always confirm availability on the official listing.
+[Run the dashboard](#run-the-dashboard) · [Understand an alert](#what-triggers-an-alert) · [Explore the scanner](index.html)
 
-## The idea
+## What triggers an alert?
 
-Popular watches can disappear quickly, and checking product pages over and over is easy to forget. Restock Radar brings the listings into one searchable dashboard, compares scans, and draws your attention to a possible restock with a repeating sound.
+Each scan reads the [HMT homepage](https://www.hmtwatches.in/) and [Premium Watches listing](https://www.hmtwatches.in/hmt_premium_watches). The browser matches product cards by **image filename** so that the same watch appearing on both pages counts once. A card containing “out of stock” is marked unavailable. The absence of that text is treated as an in-stock signal.
 
-| Discover | Track | Act |
+| Previous inventory | What the scanner sees | Dashboard behavior |
 | --- | --- | --- |
-| Browse and filter watches from two HMT listing pages. | Scan immediately and repeat at your chosen interval. | Hear an alert and open the original listing to verify stock. |
+| Out of stock | The same watch appears in stock | Sounds the alarm and highlights the watch. |
+| No entry for this watch | A new watch appears in stock | Adds the watch and sounds the alarm. |
+| In stock | The watch still appears in stock | Updates the inventory quietly. |
+| Any saved status | The watch is missing from this scan | Keeps the previous status. |
 
-## Quick start
+For example, if a saved **HMT Tareeq Quartz** entry is out of stock and its card appears available on the next scan, the alarm overlay links to the watch. Choose **Dismiss Alarm** to silence it. Availability can change between scans, so confirm stock on HMT before ordering.
 
-**You need:** Python 3, a browser and an internet connection. The local server uses the `requests` Python package.
+## Run the dashboard
 
-```bash
+You need Python 3, a browser and an internet connection. Clone the repository, then use the commands for your platform.
+
+```sh
 git clone https://github.com/lolsico9t5/HMT-RESTOCK-RADAR.git
 cd HMT-RESTOCK-RADAR
 ```
 
 <details open>
-<summary><strong>Windows · PowerShell</strong></summary>
+<summary><strong>Windows (PowerShell)</strong></summary>
 
 ```powershell
 py -3 -m venv .venv
 .\.venv\Scripts\python -m pip install requests
 .\.venv\Scripts\python hmt_proxy.py
 ```
+
 </details>
 
 <details>
-<summary><strong>macOS / Linux</strong></summary>
+<summary><strong>macOS or Linux</strong></summary>
 
-```bash
+```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install requests
 .venv/bin/python hmt_proxy.py
 ```
+
 </details>
 
-Open **[localhost:8765](http://localhost:8765)** and keep the terminal running. Select an interval and click **Start Tracking**. Keep the dashboard tab open for sound alerts. Press `Ctrl+C` in the terminal to stop the server.
+1. Open [localhost:8765](http://localhost:8765). Before the first live scan, the dashboard shows this browser’s saved inventory, filled in with bundled watch data.
+2. Click **Start Tracking**. This enables browser audio, starts a scan immediately and schedules the next one. The default interval is five minutes. You can also choose one, three, ten or thirty minutes.
+3. Leave the terminal and dashboard tab open. Use **Refresh** for an extra scan while tracking. Search and stock filters change the displayed cards while the scanner continues to check both pages.
 
-## How it works
+To change the interval, stop tracking, choose a new interval and restart. Press `Ctrl+C` in the terminal to shut down the server.
 
-```mermaid
-flowchart LR
-    A[HMT listing pages] --> B[Local Python proxy]
-    B --> C[Browser parses product cards]
-    C --> D[Compare with saved inventory]
-    D --> E[Searchable dashboard]
-    D -->|Newly available| F[Repeating audio alert]
-    E --> G[Open official listing]
-```
+## How the pieces fit together
 
-1. The dashboard checks the [HMT homepage](https://www.hmtwatches.in/) and [Premium Watches](https://www.hmtwatches.in/hmt_premium_watches).
-2. It reads product cards, identifies watches by image filename and compares stock with saved browser data.
-3. A change from out of stock to in stock, or a newly found in-stock watch, triggers an alarm. Click **Dismiss Alarm** to silence it.
-4. Search and filters affect the visible list; the scanner still considers all watches it finds.
+| Component | Responsibility |
+| --- | --- |
+| [Local Python server](hmt_proxy.py) | Serves the dashboard on localhost and fetches HMT pages with a `requests.Session`. |
+| [Browser dashboard](index.html) | Parses product cards, compares stock states, sorts and filters watches, and uses the Web Audio API for alarms. |
+| Browser local storage | Persists the inventory between visits. The **Restocked** counter separately tracks distinct watches that triggered an alert since the dashboard loaded. |
 
-Choose 1, 3, 5, 10 or 30 minutes between scans; the default is 5. **Refresh** starts an immediate check. Stop tracking before changing the interval.
+A scan can succeed with products from just one page. If the local fetch fails, the browser tries public proxies. If neither listing yields usable cards, the dashboard keeps the saved inventory and reports a failed refresh. **Last** records the most recent attempt. Page layout changes or a new image filename can affect how the scanner recognizes a watch.
 
-## Built with
-
-- **Python + `requests`** — serves the dashboard and fetches listing pages through a local proxy.
-- **HTML, CSS and JavaScript** — dashboard, parsing, filters and audio alerts.
-- **Browser local storage** — retains the latest inventory for later visits and failed live checks.
-
-## Limitations
-
-- Stock is inferred from listing text; an HMT page change can break parsing, and availability can change before you visit.
-- The tab must remain open. There are no background, email or WhatsApp notifications.
-- A watch missing from a scan retains its previous saved status. **Last** records the latest attempt, including failures. **Restocked** counts distinct watches that triggered an alert during the current dashboard session.
-- If live refresh fails, saved data may be shown. Check that the local server is running and HMT is reachable, then refresh. The app also tries public proxy services if its local request fails.
-
-## Project structure
-
-```text
-hmt-restock-radar/
-├── index.html       # dashboard and browser-side tracking
-├── hmt_proxy.py     # local server and fetch proxy
-└── docs/images/     # README artwork
-```
-
-<p align="center">Made for watch collectors · <a href="https://github.com/lolsico9t5/HMT-RESTOCK-RADAR/issues">Report an issue</a></p>
+HMT Restock Radar is an independent collector project. All purchases take place on HMT’s website.
