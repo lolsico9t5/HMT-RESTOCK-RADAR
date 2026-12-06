@@ -5,8 +5,10 @@ A collector waiting for a Tareeq Quartz can leave this dashboard running while d
 [Take the dashboard tour](#dashboard-tour) · [Run it locally](#run-the-dashboard) · [Inspect the detection rules](#how-a-scan-becomes-an-alert)
 
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/images/tareeq-restock-mobile.webp">
-  <img src="docs/images/tareeq-restock.webp" width="100%" alt="Illustrated restock scenario using the HMT Tareeq Quartz listing photograph. The watch changes from out of stock to in stock.">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/images/tareeq-restock-mobile.webp">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/tareeq-restock.webp">
+  <source media="(max-width: 600px)" srcset="docs/images/restock-scan-mobile.webp">
+  <img src="docs/images/restock-scan.webp" width="100%" alt="Simulated scan of an HMT Tareeq Quartz. Its saved status is out of stock, the scanner detects availability, and the alarm indicator rings.">
 </picture>
 
 *Simulated restock. Inventory and prices in the tour come from the bundled 29 April 2026 snapshot. [Tareeq Quartz photograph from HMT Watches](https://www.hmtwatches.in/storage/app/public/image/all_images/2409251730240620.jpg).*
