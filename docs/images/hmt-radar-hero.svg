@@ -1,0 +1,484 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" width="920" height="300" role="img" aria-label="HMT Restock Radar - HMT Kohinoor Maroon Live Availability Telemetry">
+  <defs>
+    <clipPath id="frameClip">
+      <rect x="1" y="1" width="918" height="298" rx="12" />
+    </clipPath>
+
+    <clipPath id="dialClip">
+      <circle cx="150" cy="150" r="62" />
+    </clipPath>
+
+    <linearGradient id="bgMat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#121111" />
+      <stop offset="52%" stop-color="#0D0C0C" />
+      <stop offset="100%" stop-color="#090909" />
+    </linearGradient>
+
+    <radialGradient id="watchBackdrop" cx="150" cy="150" r="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D1B1C" stop-opacity="0.62" />
+      <stop offset="62%" stop-color="#131010" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#0B0A0A" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="caseSatin" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#D8DBDF" />
+      <stop offset="22%" stop-color="#B0B4BA" />
+      <stop offset="48%" stop-color="#D3D6DA" />
+      <stop offset="72%" stop-color="#8C9097" />
+      <stop offset="90%" stop-color="#C2C5CA" />
+      <stop offset="100%" stop-color="#7B7F86" />
+    </linearGradient>
+
+    <linearGradient id="flankHighlightL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.88" />
+      <stop offset="45%" stop-color="#C8CCD2" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#585C62" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="flankHighlightR" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#F6F8FA" stop-opacity="0.78" />
+      <stop offset="45%" stop-color="#B8BCC2" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#4A4E54" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="braceletBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#696D73" />
+      <stop offset="12%" stop-color="#AEB2B8" />
+      <stop offset="24%" stop-color="#8D9197" />
+      <stop offset="48%" stop-color="#D2D5DA" />
+      <stop offset="74%" stop-color="#9A9EA4" />
+      <stop offset="88%" stop-color="#C0C4CA" />
+      <stop offset="100%" stop-color="#5B5F65" />
+    </linearGradient>
+
+    <linearGradient id="braceletBarAlt" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5D6167" />
+      <stop offset="14%" stop-color="#A0A4AA" />
+      <stop offset="46%" stop-color="#C7CACF" />
+      <stop offset="80%" stop-color="#8E9298" />
+      <stop offset="100%" stop-color="#51555B" />
+    </linearGradient>
+
+    <linearGradient id="bezelChrome" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="24%" stop-color="#92979F" />
+      <stop offset="48%" stop-color="#EEF0F3" />
+      <stop offset="74%" stop-color="#595E66" />
+      <stop offset="100%" stop-color="#DCE0E5" />
+    </linearGradient>
+
+    <radialGradient id="kohinoorDial" cx="46%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#7A262A" />
+      <stop offset="42%" stop-color="#631C20" />
+      <stop offset="78%" stop-color="#4B1216" />
+      <stop offset="100%" stop-color="#310A0D" />
+    </radialGradient>
+
+    <radialGradient id="rehautShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="83%" stop-color="#220608" stop-opacity="0" />
+      <stop offset="94%" stop-color="#190406" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#0C0203" stop-opacity="0.92" />
+    </radialGradient>
+
+    <linearGradient id="crystalGlare" x1="8%" y1="0%" x2="64%" y2="74%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18" />
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="crownSteel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6C7077" />
+      <stop offset="24%" stop-color="#E4E7EB" />
+      <stop offset="52%" stop-color="#8B9097" />
+      <stop offset="78%" stop-color="#CFD3D8" />
+      <stop offset="100%" stop-color="#4A4E55" />
+    </linearGradient>
+
+    <radialGradient id="pinionSteel" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="58%" stop-color="#B6BBC2" />
+      <stop offset="100%" stop-color="#595E66" />
+    </radialGradient>
+
+    <filter id="caseDrop" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.68" />
+    </filter>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .serif-it { font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .hdr-title { font-size: 19px; font-weight: 700; letter-spacing: 2.2px; fill: #F2EFE9; }
+    .hdr-sub { font-size: 11.5px; fill: #84817A; }
+    .col-lbl { font-size: 8.5px; font-weight: 600; letter-spacing: 1.2px; fill: #5E5C56; }
+    .sku-name { font-size: 12px; font-weight: 600; fill: #EAE7E1; }
+    .sku-meta { font-size: 10.5px; fill: #7D7A73; }
+    .sku-time { font-size: 10px; fill: #696760; }
+    .st-out { font-size: 9.5px; font-weight: 600; letter-spacing: 0.7px; fill: #66645E; }
+    .st-in { font-size: 9.5px; font-weight: 700; letter-spacing: 0.7px; fill: #4CD48B; }
+    .st-chk { font-size: 9.5px; font-weight: 600; letter-spacing: 0.7px; fill: #D9A44E; }
+    .st-sold { font-size: 9.5px; font-weight: 700; letter-spacing: 0.7px; fill: #E36B67; }
+    .micro { font-size: 8px; letter-spacing: 1.1px; fill: #54524C; }
+  </style>
+
+  <g clip-path="url(#frameClip)">
+    <rect x="0" y="0" width="920" height="300" fill="url(#bgMat)" />
+    <rect x="0" y="0" width="300" height="300" fill="url(#watchBackdrop)" />
+    <line x1="300" y1="0" x2="300" y2="300" stroke="#222020" stroke-width="1" />
+
+    <g id="hmt-kohinoor-watch">
+      <text x="18" y="23" class="mono micro">FIG. 01 · KOHINOOR</text>
+      <text x="18" y="285" class="mono micro">MAROON · QUARTZ</text>
+
+      <g id="bracelet-top">
+        <rect x="110" y="0" width="80" height="11.5" rx="0.8" fill="url(#braceletBarAlt)" />
+        <line x1="110" y1="0.8" x2="190" y2="0.8" stroke="#E4E7EC" stroke-opacity="0.45" stroke-width="0.7" />
+        <line x1="120" y1="0" x2="120" y2="11.5" stroke="#36393F" stroke-width="0.9" />
+        <line x1="180" y1="0" x2="180" y2="11.5" stroke="#36393F" stroke-width="0.9" />
+
+        <rect x="109.5" y="13.5" width="81" height="12" rx="0.8" fill="url(#braceletBar)" />
+        <line x1="109.5" y1="14.3" x2="190.5" y2="14.3" stroke="#E8EBF0" stroke-opacity="0.55" stroke-width="0.7" />
+        <line x1="120" y1="13.5" x2="120" y2="25.5" stroke="#36393F" stroke-width="0.9" />
+        <line x1="180" y1="13.5" x2="180" y2="25.5" stroke="#36393F" stroke-width="0.9" />
+
+        <rect x="109" y="27.5" width="82" height="12" rx="0.8" fill="url(#braceletBarAlt)" />
+        <line x1="109" y1="28.3" x2="191" y2="28.3" stroke="#E4E7EC" stroke-opacity="0.5" stroke-width="0.7" />
+        <line x1="120" y1="27.5" x2="120" y2="39.5" stroke="#36393F" stroke-width="0.9" />
+        <line x1="180" y1="27.5" x2="180" y2="39.5" stroke="#36393F" stroke-width="0.9" />
+
+        <rect x="109" y="41.5" width="82" height="13.5" rx="0.8" fill="url(#braceletBar)" />
+        <line x1="120" y1="41.5" x2="120" y2="55" stroke="#32353B" stroke-width="0.9" />
+        <line x1="180" y1="41.5" x2="180" y2="55" stroke="#32353B" stroke-width="0.9" />
+        <rect x="108" y="49.5" width="84" height="5.5" fill="#000000" opacity="0.5" />
+      </g>
+
+      <g id="bracelet-bottom">
+        <rect x="109" y="245" width="82" height="13.5" rx="0.8" fill="url(#braceletBar)" />
+        <line x1="120" y1="245" x2="120" y2="258.5" stroke="#32353B" stroke-width="0.9" />
+        <line x1="180" y1="245" x2="180" y2="258.5" stroke="#32353B" stroke-width="0.9" />
+        <rect x="108" y="245" width="84" height="5.5" fill="#000000" opacity="0.52" />
+
+        <rect x="109" y="260.5" width="82" height="12" rx="0.8" fill="url(#braceletBarAlt)" />
+        <line x1="109" y1="261.3" x2="191" y2="261.3" stroke="#E4E7EC" stroke-opacity="0.5" stroke-width="0.7" />
+        <line x1="120" y1="260.5" x2="120" y2="272.5" stroke="#36393F" stroke-width="0.9" />
+        <line x1="180" y1="260.5" x2="180" y2="272.5" stroke="#36393F" stroke-width="0.9" />
+
+        <rect x="109.5" y="274.5" width="81" height="12" rx="0.8" fill="url(#braceletBar)" />
+        <line x1="109.5" y1="275.3" x2="190.5" y2="275.3" stroke="#E8EBF0" stroke-opacity="0.55" stroke-width="0.7" />
+        <line x1="120" y1="274.5" x2="120" y2="286.5" stroke="#36393F" stroke-width="0.9" />
+        <line x1="180" y1="274.5" x2="180" y2="286.5" stroke="#36393F" stroke-width="0.9" />
+
+        <rect x="110" y="288.5" width="80" height="12" rx="0.8" fill="url(#braceletBarAlt)" />
+        <line x1="110" y1="289.3" x2="190" y2="289.3" stroke="#E4E7EC" stroke-opacity="0.45" stroke-width="0.7" />
+        <line x1="120" y1="288.5" x2="120" y2="300" stroke="#36393F" stroke-width="0.9" />
+        <line x1="180" y1="288.5" x2="180" y2="300" stroke="#36393F" stroke-width="0.9" />
+      </g>
+
+      <g id="crown">
+        <rect x="225" y="144.5" width="4" height="11" fill="#32353B" />
+        <rect x="228" y="140.5" width="10" height="19" rx="2" fill="url(#crownSteel)" stroke="#383C42" stroke-width="0.7" />
+        <line x1="229" y1="143.5" x2="237" y2="143.5" stroke="#3E4249" stroke-width="0.85" />
+        <line x1="229" y1="146.7" x2="237" y2="146.7" stroke="#3E4249" stroke-width="0.85" />
+        <line x1="229" y1="150" x2="237" y2="150" stroke="#3E4249" stroke-width="0.85" />
+        <line x1="229" y1="153.3" x2="237" y2="153.3" stroke="#3E4249" stroke-width="0.85" />
+        <line x1="229" y1="156.5" x2="237" y2="156.5" stroke="#3E4249" stroke-width="0.85" />
+      </g>
+
+      <g filter="url(#caseDrop)">
+        <path d="M 103 48 L 108 53 L 192 53 L 197 48 C 216 64 228 103 228 150 C 228 197 216 236 197 252 L 192 247 L 108 247 L 103 252 C 84 236 72 197 72 150 C 72 103 84 64 103 48 Z" fill="url(#caseSatin)" stroke="#444850" stroke-width="0.9" />
+        <path d="M 103 52 C 86 68 76 105 76 150 C 76 195 86 232 103 248 C 89 230 81 194 81 150 C 81 106 89 70 103 52 Z" fill="url(#flankHighlightL)" />
+        <path d="M 197 52 C 214 68 224 105 224 150 C 224 195 214 232 197 248 C 211 230 219 194 219 150 C 219 106 211 70 197 52 Z" fill="url(#flankHighlightR)" />
+      </g>
+
+      <circle cx="150" cy="150" r="69.5" fill="#2A2D32" />
+      <circle cx="150" cy="150" r="68.5" fill="url(#bezelChrome)" stroke="#454A52" stroke-width="0.7" />
+      <circle cx="150" cy="150" r="65.2" fill="none" stroke="#4CD48B" stroke-width="1.6" opacity="0">
+        <animate attributeName="opacity" values="0;0;0.85;0.28;0.85;0.28;0" keyTimes="0;0.24;0.26;0.45;0.55;0.88;0.91" dur="12s" repeatCount="indefinite" />
+      </circle>
+      <circle cx="150" cy="150" r="63.6" fill="#1D1617" stroke="#CBD0D6" stroke-opacity="0.55" stroke-width="0.9" />
+
+      <g clip-path="url(#dialClip)">
+        <circle cx="150" cy="150" r="62" fill="url(#kohinoorDial)" />
+
+        <g>
+          <polygon points="150,150 74,98 112,74" fill="#F29B9E" opacity="0.12" />
+          <polygon points="150,150 226,202 188,226" fill="#F29B9E" opacity="0.10" />
+          <polygon points="150,150 96,224 72,190" fill="#1A0305" opacity="0.20" />
+          <polygon points="150,150 204,76 228,110" fill="#1A0305" opacity="0.20" />
+          <animateTransform attributeName="transform" type="rotate" values="-12 150 150; 14 150 150; -12 150 150" keyTimes="0;0.5;1" calcMode="spline" keySplines="0.45 0 0.55 1; 0.45 0 0.55 1" dur="12s" repeatCount="indefinite" />
+        </g>
+
+        <circle cx="150" cy="150" r="62" fill="url(#rehautShadow)" />
+
+        <circle cx="150" cy="150" r="58.5" fill="none" stroke="#EFE6E7" stroke-width="2.6" stroke-dasharray="0.75 5.3761" stroke-dashoffset="0.375" transform="rotate(-90 150 150)" />
+
+        <g id="lume-pips" fill="#BCE8CC" stroke="#31523E" stroke-width="0.35">
+          <circle cx="150" cy="95.4" r="1.45" />
+          <circle cx="177.3" cy="102.7" r="1.35" />
+          <circle cx="197.3" cy="122.7" r="1.35" />
+          <circle cx="204.6" cy="150" r="1.35" />
+          <circle cx="197.3" cy="177.3" r="1.35" />
+          <circle cx="177.3" cy="197.3" r="1.35" />
+          <circle cx="150" cy="204.6" r="1.35" />
+          <circle cx="122.7" cy="197.3" r="1.35" />
+          <circle cx="102.7" cy="177.3" r="1.35" />
+          <circle cx="95.4" cy="150" r="1.35" />
+          <circle cx="102.7" cy="122.7" r="1.35" />
+          <circle cx="122.7" cy="102.7" r="1.35" />
+        </g>
+
+        <g id="kohinoor-batons">
+          <g>
+            <rect x="148.2" y="99.8" width="4.8" height="12.2" fill="#220507" opacity="0.38" />
+            <rect x="147.6" y="99.0" width="4.8" height="12.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.4" />
+            <rect x="148.4" y="99.8" width="1.4" height="10.6" fill="#F2F6F8" />
+            <rect x="150.2" y="99.8" width="1.4" height="10.6" fill="#E6ECEF" />
+          </g>
+          <g transform="rotate(30 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(60 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(120 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(150 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(180 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(210 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(240 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(270 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(300 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+          <g transform="rotate(330 150 150)">
+            <rect x="148.9" y="100.3" width="3.4" height="11.2" fill="#220507" opacity="0.32" />
+            <rect x="148.3" y="99.5" width="3.4" height="11.2" rx="0.4" fill="#D5DBE2" stroke="#7A818A" stroke-width="0.35" />
+            <rect x="149.1" y="100.3" width="1.8" height="9.6" fill="#F1F5F7" />
+          </g>
+        </g>
+
+        <g id="day-date">
+          <rect x="170.5" y="144.2" width="30" height="11.6" rx="1" fill="#D6DCE2" stroke="#535861" stroke-width="0.65" />
+          <rect x="171.7" y="145.3" width="27.6" height="9.4" fill="#DCDFE2" />
+          <rect x="171.7" y="145.3" width="27.6" height="1.7" fill="#000000" opacity="0.18" />
+          <line x1="189.2" y1="145.3" x2="189.2" y2="154.7" stroke="#A6AAB0" stroke-width="0.7" />
+          <text x="180.5" y="152.2" text-anchor="middle" class="sans" font-size="6.1" font-weight="700" fill="#1D1F22">WED</text>
+          <text x="194.2" y="152.2" text-anchor="middle" class="sans" font-size="6.2" font-weight="700" fill="#1D1F22">24</text>
+        </g>
+
+        <text x="150" y="124.5" text-anchor="middle" class="sans" font-size="9.5" font-weight="900" letter-spacing="1.1" fill="#E8ECEF">hmt</text>
+        <text x="150" y="132.8" text-anchor="middle" class="serif-it" font-size="8.4" font-weight="600" letter-spacing="0.4" fill="#F0F3F6">Kohinoor</text>
+        <text x="150" y="179" text-anchor="middle" class="sans" font-size="5.3" font-weight="700" letter-spacing="1.1" fill="#EAECEF">QUARTZ</text>
+        <text x="143.5" y="208.5" text-anchor="middle" class="sans" font-size="2.8" font-weight="700" fill="#D5C6C8">HMT</text>
+        <text x="156.8" y="208.5" text-anchor="middle" class="sans" font-size="2.8" font-weight="700" fill="#D5C6C8">2815</text>
+
+        <g transform="rotate(-56 150 150)">
+          <rect x="148.9" y="114.8" width="3.5" height="42.5" rx="0.8" fill="#180305" opacity="0.34" />
+          <rect x="148.2" y="114" width="3.6" height="42.5" rx="0.8" fill="#D7DCE2" stroke="#6B717A" stroke-width="0.35" />
+          <rect x="149.3" y="116.5" width="1.4" height="31" rx="0.4" fill="#F3F7F9" />
+        </g>
+
+        <g transform="rotate(56 150 150)">
+          <rect x="149.2" y="99.8" width="3.2" height="58.5" rx="0.7" fill="#180305" opacity="0.32" />
+          <rect x="148.5" y="99" width="3.0" height="58.5" rx="0.7" fill="#DCE0E6" stroke="#686E77" stroke-width="0.35" />
+          <rect x="149.4" y="102" width="1.2" height="44" rx="0.3" fill="#F4F8FA" />
+        </g>
+
+        <g id="quartz-seconds-hand">
+          <line x1="151.3" y1="163" x2="151.3" y2="93.5" stroke="#180305" stroke-width="1.1" opacity="0.3" />
+          <line x1="150" y1="162" x2="150" y2="92.5" stroke="#ECEFF3" stroke-width="0.95" stroke-linecap="round" />
+          <polygon points="149.1,162.5 150.9,162.5 150.5,154.5 149.5,154.5" fill="#D4D9DF" />
+          <animateTransform attributeName="transform" type="rotate" values="210 150 150; 216 150 150; 222 150 150; 228 150 150; 234 150 150; 240 150 150; 246 150 150; 252 150 150; 258 150 150; 264 150 150; 270 150 150; 276 150 150; 282 150 150; 288 150 150; 294 150 150; 300 150 150; 306 150 150; 312 150 150; 318 150 150; 324 150 150; 330 150 150; 336 150 150; 342 150 150; 348 150 150; 354 150 150; 360 150 150; 366 150 150; 372 150 150; 378 150 150; 384 150 150; 390 150 150; 396 150 150; 402 150 150; 408 150 150; 414 150 150; 420 150 150; 426 150 150; 432 150 150; 438 150 150; 444 150 150; 450 150 150; 456 150 150; 462 150 150; 468 150 150; 474 150 150; 480 150 150; 486 150 150; 492 150 150; 498 150 150; 504 150 150; 510 150 150; 516 150 150; 522 150 150; 528 150 150; 534 150 150; 540 150 150; 546 150 150; 552 150 150; 558 150 150; 564 150 150" calcMode="discrete" dur="60s" repeatCount="indefinite" />
+        </g>
+
+        <circle cx="150" cy="150" r="3.1" fill="url(#pinionSteel)" stroke="#434850" stroke-width="0.55" />
+        <circle cx="150" cy="150" r="1.0" fill="#2E3238" />
+
+        <path d="M 92 126 A 61 61 0 0 1 193 102 C 164 115 127 117 92 126 Z" fill="url(#crystalGlare)" />
+        <circle cx="150" cy="150" r="61.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="0.9" />
+      </g>
+    </g>
+
+    <g id="stock-telemetry">
+      <text x="328" y="34" class="sans hdr-title">HMT RESTOCK RADAR</text>
+      <text x="328" y="52" class="sans hdr-sub">Live availability telemetry &amp; local proxy for hmtwatches.in</text>
+
+      <circle cx="792" cy="29.5" r="3.2" fill="#4CD48B">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
+      </circle>
+      <text x="802" y="33" class="mono" font-size="9.5" font-weight="600" fill="#A6A39B">PROXY</text>
+      <text x="892" y="33" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#4CD48B">200 OK</text>
+      <text x="892" y="51" text-anchor="end" class="mono" font-size="9" fill="#5D5B55">INTERVAL · 12s DEMO</text>
+
+      <line x1="328" y1="67" x2="892" y2="67" stroke="#232221" stroke-width="1" />
+
+      <text x="338" y="84" class="mono col-lbl">MODEL</text>
+      <text x="536" y="84" class="mono col-lbl">CALIBER / SPEC</text>
+      <text x="694" y="84" class="mono col-lbl">PRICE</text>
+      <text x="882" y="84" text-anchor="end" class="mono col-lbl">STATUS</text>
+      <line x1="328" y1="92" x2="892" y2="92" stroke="#1B1A19" stroke-width="1" />
+
+      <g>
+        <rect x="328" y="96" width="564" height="28" rx="3" fill="#C9A96E" fill-opacity="0.08" />
+        <rect x="328" y="96" width="2.2" height="28" fill="#C9A96E" />
+        <animateTransform attributeName="transform" type="translate" values="0 0; 0 31; 0 62; 0 93" keyTimes="0;0.06;0.12;0.18" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        <animate attributeName="opacity" values="1;0" keyTimes="0;0.24" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+      </g>
+
+      <g id="row-kohinoor">
+        <g opacity="0">
+          <rect x="328" y="96" width="564" height="28" rx="3" fill="#10241A" />
+          <rect x="328" y="96" width="2.5" height="28" fill="#4CD48B" />
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.25;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </g>
+
+        <text x="338" y="114" class="sans sku-name">HMT Kohinoor Maroon</text>
+        <text x="536" y="114" class="mono sku-meta">Quartz · Day-Date</text>
+        <text x="694" y="114" class="mono sku-time">₹2,325</text>
+
+        <text x="882" y="114" text-anchor="end" class="mono st-out">
+          OUT OF STOCK
+          <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.25;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <g opacity="0">
+          <circle cx="792" cy="110.5" r="2.8" fill="#4CD48B" />
+          <text x="882" y="114" text-anchor="end" class="mono st-in">IN STOCK · 3</text>
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.25;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </g>
+      </g>
+      <line x1="328" y1="125.5" x2="892" y2="125.5" stroke="#181716" stroke-width="1" />
+
+      <g id="row-tareeq">
+        <g opacity="0">
+          <rect x="328" y="127" width="564" height="28" rx="3" fill="#10241A" />
+          <rect x="328" y="127" width="2.5" height="28" fill="#4CD48B" />
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.45;0.68" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </g>
+        <g opacity="0">
+          <rect x="328" y="127" width="564" height="28" rx="3" fill="#221212" />
+          <rect x="328" y="127" width="2.5" height="28" fill="#D9534F" />
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.68;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </g>
+
+        <text x="338" y="145" class="sans sku-name">HMT Tareeq Sunburst</text>
+        <text x="536" y="145" class="mono sku-meta">Quartz · Day-Date</text>
+        <text x="694" y="145" class="mono sku-time">₹2,100</text>
+
+        <text x="882" y="145" text-anchor="end" class="mono st-out">
+          OUT OF STOCK
+          <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.45;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <g opacity="0">
+          <circle cx="792" cy="141.5" r="2.8" fill="#4CD48B" />
+          <text x="882" y="145" text-anchor="end" class="mono st-in">IN STOCK · 1</text>
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.45;0.68" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </g>
+        <text x="882" y="145" text-anchor="end" class="mono st-sold" opacity="0">
+          SOLD OUT · 42s
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.68;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+      </g>
+      <line x1="328" y1="156.5" x2="892" y2="156.5" stroke="#181716" stroke-width="1" />
+
+      <g id="row-utsav">
+        <text x="338" y="176" class="sans sku-name">HMT Utsav</text>
+        <text x="536" y="176" class="mono sku-meta">Quartz · Dress</text>
+        <text x="694" y="176" class="mono sku-time">₹1,950</text>
+
+        <text x="882" y="176" text-anchor="end" class="mono st-out">
+          OUT OF STOCK
+          <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.12;0.18" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <text x="882" y="176" text-anchor="end" class="mono st-chk" opacity="0">
+          POLLING...
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.12;0.18" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+      </g>
+      <line x1="328" y1="187.5" x2="892" y2="187.5" stroke="#181716" stroke-width="1" />
+
+      <g id="row-janata">
+        <text x="338" y="207" class="sans sku-name">HMT Janata Deluxe</text>
+        <text x="536" y="207" class="mono sku-meta">Mechanical · 17J</text>
+        <text x="694" y="207" class="mono sku-time">₹3,450</text>
+
+        <text x="882" y="207" text-anchor="end" class="mono st-out">
+          OUT OF STOCK
+          <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.18;0.24" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <text x="882" y="207" text-anchor="end" class="mono st-chk" opacity="0">
+          POLLING...
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.18;0.24" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+      </g>
+
+      <g id="proxy-terminal">
+        <rect x="328" y="230" width="564" height="52" rx="6" fill="#080807" stroke="#222120" stroke-width="1" />
+
+        <text x="342" y="250.5" class="mono" font-size="9.5" fill="#9E9B92">
+          [proxy] GET /catalog  →  200 OK (138ms)  ·  scanning 4 SKUs
+          <animate attributeName="opacity" values="1;0" keyTimes="0;0.25" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <text x="342" y="250.5" class="mono" font-size="9.5" fill="#4CD48B" opacity="0">
+          [alert] RESTOCK  →  HMT Kohinoor Maroon (+3) live on store
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.25;0.45" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <text x="342" y="250.5" class="mono" font-size="9.5" fill="#4CD48B" opacity="0">
+          [alert] RESTOCK  →  HMT Tareeq Sunburst (+1)  ·  2 in stock
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.45;0.68" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <text x="342" y="250.5" class="mono" font-size="9.5" fill="#E39D4A" opacity="0">
+          [delta] SOLD OUT  →  HMT Tareeq gone in 42s · Kohinoor live
+          <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.68;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+        <text x="342" y="250.5" class="mono" font-size="9.5" fill="#7D7A73" opacity="0">
+          [proxy] IDLE  →  awaiting next hmt_proxy.py poll cycle
+          <animate attributeName="opacity" values="0;1" keyTimes="0;0.90" calcMode="discrete" dur="12s" repeatCount="indefinite" />
+        </text>
+
+        <text x="342" y="269" class="mono" font-size="9" fill="#5D5B55">hmt_proxy.py  ·  index.html  ·  desktop &amp; mobile filter view</text>
+        <rect x="670" y="261.5" width="5.5" height="9" fill="#C9A96E">
+          <animate attributeName="opacity" values="1;0" keyTimes="0;0.5" calcMode="discrete" dur="1.1s" repeatCount="indefinite" />
+        </rect>
+
+        <line x1="782" y1="238" x2="782" y2="274" stroke="#1C1C1A" stroke-width="1" />
+        <polyline points="794,264 806,264 812,256 818,266 826,246 832,268 839,259 848,263 856,251 863,265 871,262 880,262" fill="none" stroke="#242725" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        <polyline points="794,264 806,264 812,256 818,266 826,246 832,268 839,259 848,263 856,251 863,265 871,262 880,262" fill="none" stroke="#4CD48B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="28 110" stroke-dashoffset="138">
+          <animate attributeName="stroke-dashoffset" from="138" to="0" dur="2.6s" repeatCount="indefinite" />
+        </polyline>
+        <text x="880" y="245" text-anchor="end" class="mono" font-size="7.5" fill="#5B5953">138ms</text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="918" height="298" rx="12" fill="none" stroke="#252423" stroke-width="1" />
+</svg>
