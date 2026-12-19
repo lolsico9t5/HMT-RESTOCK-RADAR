@@ -10,9 +10,6 @@ A collector waiting for a Tareeq Quartz can leave this dashboard running while d
   </a>
 </div>
 
-
-*Simulated restock. Inventory and prices in the tour come from the bundled 29 April 2026 snapshot. [Tareeq Quartz photograph from HMT Watches](https://www.hmtwatches.in/storage/app/public/image/all_images/2409251730240620.jpg).*
-
 ## Dashboard tour
 
 Open a step to see what a collector sees. The first two steps use the saved inventory. The last uses a controlled listing response to show the alarm.
