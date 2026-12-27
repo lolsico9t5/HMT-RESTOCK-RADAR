@@ -1,6 +1,6 @@
 # HMT Restock Radar
 
-A collector waiting for a Tareeq Quartz can leave this dashboard running while doing something else. It checks two HMT listing pages, compares the results with saved inventory, and sounds a repeating alarm when a watch appears available.
+A collector waiting for a Kohinoor Quartz can leave this dashboard running while doing something else. It checks two HMT listing pages, compares the results with saved inventory, and sounds a repeating alarm when a watch appears available.
 
 [Take the dashboard tour](#dashboard-tour) · [Run it locally](#run-the-dashboard) · [Inspect the detection rules](#how-a-scan-becomes-an-alert)
 
