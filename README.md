@@ -44,7 +44,7 @@ Switch to **Out of Stock** to see the other five matches. The first row is shown
 
 ![Recorded demonstration of a Tareeq Quartz changing from out of stock to in stock, opening the alarm, and appearing in the updated dashboard.](docs/images/restock-walkthrough.gif)
 
-Here the saved Tareeq Quartz is out of stock. **Start Tracking** initiates a scan and the example response lists it as available. The dashboard opens **Back In Stock!** and the **Restocked** counter becomes one. Select the watch image to visit HMT or **Dismiss Alarm** to silence the repeating sound. The recording is silent.
+Here the saved Kohinoor Quartz is out of stock. **Start Tracking** initiates a scan and the example response lists it as available. The dashboard opens **Back In Stock!** and the **Restocked** counter becomes one. Select the watch image to visit HMT or **Dismiss Alarm** to silence the repeating sound. The recording is silent.
 
 </details>
 
